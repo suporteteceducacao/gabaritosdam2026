@@ -22,14 +22,56 @@
   body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; flex-direction:column; transition:background .25s,color .25s; }
   .skip-link { position:absolute; left:-999px; top:0; z-index:9999; background:var(--primary); color:#fff; padding:.75rem 1.25rem; border-radius:0 0 .5rem 0; font-weight:600; text-decoration:none; }
   .skip-link:focus { left:0; outline:3px solid var(--accent); }
-  #view-home, #view-login { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:2rem; background:radial-gradient(circle at top right,#6366f1,#312e81 75%); }
-  #view-login { display:none; }
+
+  /* =====================================================
+     HOME MODERNA v8
+     ===================================================== */
+  #view-home { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:2rem; position:relative; overflow:hidden; background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 40%,#312e81 100%); }
+  #view-home::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 20% 30%,rgba(99,102,241,.25) 0,transparent 40%),radial-gradient(circle at 80% 70%,rgba(6,182,212,.2) 0,transparent 40%),radial-gradient(circle at 50% 100%,rgba(139,92,246,.15) 0,transparent 50%); pointer-events:none; }
+  #view-home::after { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events:none; }
+  .home-hero { position:relative; z-index:2; max-width:1100px; width:100%; text-align:center; animation:heroFadeIn .8s ease; }
+  @keyframes heroFadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(255,255,255,.08); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.15); color:#fff; padding:.5rem 1.1rem; border-radius:999px; font-size:.82rem; font-weight:600; letter-spacing:.3px; margin-bottom:1.8rem; }
+  .hero-badge i { color:#fbbf24; }
+  .hero-brand { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:1rem; }
+  .hero-logo { width:72px; height:72px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); display:grid; place-items:center; font-size:2rem; color:#fff; box-shadow:0 20px 40px rgba(79,70,229,.4),0 0 0 1px rgba(255,255,255,.1) inset; animation:logoFloat 3s ease-in-out infinite; }
+  @keyframes logoFloat { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+  .hero-title { font-size:2.8rem; font-weight:800; background:linear-gradient(135deg,#fff 0%,#c7d2fe 50%,#a5b4fc 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; letter-spacing:-1.5px; margin:0; line-height:1.05; }
+  .hero-subtitle { color:#cbd5e1; font-size:1.05rem; max-width:640px; margin:1rem auto 2.5rem; line-height:1.6; opacity:.9; }
+  .hero-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem; margin-bottom:2.5rem; }
+  .hero-card { position:relative; display:flex; align-items:center; gap:1.2rem; background:rgba(255,255,255,.06); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.12); border-radius:1.5rem; padding:1.8rem; text-align:left; cursor:pointer; transition:all .35s cubic-bezier(.4,0,.2,1); color:#fff; font-family:inherit; overflow:hidden; }
+  .hero-card::before { content:""; position:absolute; inset:0; border-radius:1.5rem; padding:1px; background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 50%,rgba(255,255,255,.15)); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:0; transition:opacity .35s; }
+  .hero-card:hover::before { opacity:1; }
+  .hero-card:hover { transform:translateY(-6px); background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); box-shadow:0 30px 60px rgba(0,0,0,.35); }
+  .hero-card.card-user:hover { box-shadow:0 30px 60px rgba(79,70,229,.4); }
+  .hero-card.card-admin:hover { box-shadow:0 30px 60px rgba(245,158,11,.35); }
+  .hero-card-icon { flex-shrink:0; width:64px; height:64px; border-radius:1rem; display:grid; place-items:center; font-size:1.8rem; color:#fff; position:relative; }
+  .card-user .hero-card-icon { background:linear-gradient(135deg,#4f46e5,#7c3aed); box-shadow:0 10px 30px rgba(79,70,229,.4); }
+  .card-admin .hero-card-icon { background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 10px 30px rgba(245,158,11,.4); }
+  .hero-card-content { flex:1; min-width:0; }
+  .hero-card-content h3 { font-size:1.2rem; font-weight:800; margin:0 0 .4rem; color:#fff; letter-spacing:-.3px; }
+  .hero-card-content p { font-size:.82rem; color:#cbd5e1; margin:0 0 .7rem; line-height:1.5; }
+  .hero-card-features { display:flex; flex-wrap:wrap; gap:.35rem .8rem; font-size:.72rem; color:#94a3b8; }
+  .hero-card-features span { display:inline-flex; align-items:center; gap:.3rem; }
+  .hero-card-features i { color:#10b981; font-size:.7rem; }
+  .card-admin .hero-card-features i.bi-lock-fill { color:#f59e0b; }
+  .hero-card-arrow { flex-shrink:0; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center; color:#fff; transition:all .35s; }
+  .hero-card:hover .hero-card-arrow { background:rgba(255,255,255,.2); transform:translateX(4px); }
+  .home-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.7rem; color:#64748b; font-size:.75rem; padding-top:1rem; }
+  .home-footer i { color:#10b981; margin-right:.3rem; }
+
+  /* =====================================================
+     LOGIN
+     ===================================================== */
+  #view-login { display:none; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:2rem; background:radial-gradient(circle at top right,#6366f1,#312e81 75%); }
   #view-login.active { display:flex; }
-  .home-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.75rem; max-width:960px; width:100%; }
-  .home-card { background:var(--card-bg); color:var(--text); border-radius:1.25rem; padding:2.25rem 2rem; text-align:center; cursor:pointer; border:1px solid rgba(255,255,255,.15); box-shadow:0 15px 35px rgba(0,0,0,.18); transition:transform .2s ease,box-shadow .2s ease; }
-  .home-card:hover { transform:translateY(-6px); box-shadow:0 24px 45px rgba(0,0,0,.28); }
-  .home-card .icon-wrap { width:76px; height:76px; margin:0 auto 1.2rem; border-radius:1.25rem; display:flex; align-items:center; justify-content:center; font-size:2.1rem; color:#fff; box-shadow:0 8px 20px rgba(79,70,229,.3); }
   .login-card { background:var(--card-bg); color:var(--text); border-radius:1.25rem; padding:2.5rem; max-width:440px; width:100%; box-shadow:0 25px 50px rgba(0,0,0,.25); border:1px solid var(--border); }
+  .login-icon-wrap { width:60px; height:60px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; border-radius:1rem; display:flex; align-items:center; justify-content:center; font-size:1.6rem; box-shadow:0 10px 30px rgba(79,70,229,.3); transition:all .3s; }
+  .login-icon-wrap.admin-mode { background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 10px 30px rgba(245,158,11,.35); }
+
+  /* =====================================================
+     APP
+     ===================================================== */
   #view-app { display:none; flex:1; flex-direction:column; min-height:100vh; }
   #view-app.active { display:flex; }
   .app-main { display:flex; flex:1; width:100%; position:relative; align-items:flex-start; }
@@ -106,6 +148,7 @@
     .sidebar.mobile-open { transform:translateX(0); }
     .content { padding:1rem; padding-top:3.5rem; }
   }
+  @media (max-width:600px) { .hero-title { font-size:2rem; } .hero-logo { width:56px; height:56px; font-size:1.6rem; } .hero-card { flex-direction:column; text-align:center; } .hero-card-features { justify-content:center; } .hero-card-arrow { display:none; } }
 </style>
 </head>
 <body class="font-large">
@@ -128,33 +171,60 @@
 </div>
 
 <section id="view-home">
-  <div class="text-center text-white mb-5">
-    <span class="badge bg-white bg-opacity-10 text-white px-3 py-2 rounded-pill mb-3 fw-semibold">
-      <i class="bi bi-lightning-charge-fill text-warning"></i> Plataforma de Avaliação Educacional
-    </span>
-    <h1 class="fw-bold display-5"><i class="bi bi-mortarboard-fill"></i> Sistema de Avaliação</h1>
-    <p class="opacity-75 fs-5">Login individual · Lançamento de cartões-resposta · Relatórios</p>
-  </div>
-  <div class="home-cards">
-    <button class="home-card" onclick="solicitarLogin('insercao')">
-      <div class="icon-wrap" style="background: linear-gradient(135deg, #4f46e5, #7c3aed)"><i class="bi bi-grid-3x3-gap-fill"></i></div>
-      <h3 class="h4 fw-bold mb-2">Inserir Respostas</h3>
-      <p class="text-muted mb-0">Login individual · digitação 1=A, 2=B, 3=C, 4=D · salvamento automático</p>
-    </button>
-    <button class="home-card" onclick="solicitarLogin('admin')">
-      <div class="icon-wrap" style="background: linear-gradient(135deg, #f59e0b, #d97706)"><i class="bi bi-shield-lock-fill"></i></div>
-      <h3 class="h4 fw-bold mb-2">Área Administrativa</h3>
-      <p class="text-muted mb-0">KPIs, relatórios, atribuições por usuário e PDFs</p>
-    </button>
+  <div class="home-hero">
+    <div class="hero-badge">
+      <i class="bi bi-lightning-charge-fill"></i>
+      Plataforma de Avaliação Educacional
+    </div>
+    <div class="hero-brand">
+      <div class="hero-logo"><i class="bi bi-mortarboard-fill"></i></div>
+      <h1 class="hero-title">Sistema de Avaliação</h1>
+    </div>
+    <p class="hero-subtitle">Lançamento rápido de cartões-resposta, análise de desempenho e relatórios analíticos. Login individual para digitadores e painel administrativo completo.</p>
+    <div class="hero-cards">
+      <button class="hero-card card-user" onclick="solicitarLogin('insercao')">
+        <div class="hero-card-icon"><i class="bi bi-pencil-square"></i></div>
+        <div class="hero-card-content">
+          <h3>Inserir Respostas</h3>
+          <p>Área dos digitadores · cada usuário reserva suas combinações</p>
+          <div class="hero-card-features">
+            <span><i class="bi bi-check-circle-fill"></i> Login individual</span>
+            <span><i class="bi bi-check-circle-fill"></i> Salvamento automático</span>
+            <span><i class="bi bi-check-circle-fill"></i> Atribuição por usuário</span>
+          </div>
+        </div>
+        <div class="hero-card-arrow"><i class="bi bi-arrow-right"></i></div>
+      </button>
+      <button class="hero-card card-admin" onclick="solicitarLogin('admin')">
+        <div class="hero-card-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div class="hero-card-content">
+          <h3>Área Administrativa</h3>
+          <p>Acesso restrito ao administrador do sistema</p>
+          <div class="hero-card-features">
+            <span><i class="bi bi-lock-fill"></i> Somente admin</span>
+            <span><i class="bi bi-check-circle-fill"></i> Relatórios completos</span>
+            <span><i class="bi bi-check-circle-fill"></i> Gestão de atribuições</span>
+          </div>
+        </div>
+        <div class="hero-card-arrow"><i class="bi bi-arrow-right"></i></div>
+      </button>
+    </div>
+    <div class="home-footer">
+      <span><i class="bi bi-shield-check"></i> Dados gravados no Google Sheets</span>
+      <span>·</span>
+      <span><i class="bi bi-cloud-check"></i> Sincronização em tempo real</span>
+      <span>·</span>
+      <span>&copy; <span id="homeAno"></span> Sistema de Avaliação</span>
+    </div>
   </div>
 </section>
 
 <section id="view-login">
   <div class="login-card">
     <div class="text-center mb-4">
-      <div class="mx-auto mb-3" style="width:60px; height:60px; background:var(--primary); color:#fff; border-radius:1rem; display:flex; align-items:center; justify-content:center; font-size:1.6rem;"><i class="bi bi-shield-lock"></i></div>
-      <h2 class="h4 fw-bold">Acesso ao Sistema</h2>
-      <p class="text-muted small">Digite suas credenciais para continuar</p>
+      <div class="mx-auto mb-3 login-icon-wrap" id="loginIconWrap"><i class="bi bi-shield-lock" id="loginIcon"></i></div>
+      <h2 class="h4 fw-bold" id="loginTitle">Acesso ao Sistema</h2>
+      <p class="text-muted small" id="loginSubtitle">Digite suas credenciais para continuar</p>
     </div>
     <form id="loginForm" onsubmit="fazerLogin(event)">
       <div class="mb-3">
@@ -166,9 +236,9 @@
         <input type="password" class="form-control" id="loginPass" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn btn-primary w-100 mb-2 py-2 fw-bold"><i class="bi bi-box-arrow-in-right"></i> Entrar</button>
-      <div class="d-flex gap-2 mb-2">
-        <button type="button" class="btn btn-outline-primary flex-fill" onclick="abrirRegistro()"><i class="bi bi-person-plus"></i> Cadastrar</button>
-        <button type="button" class="btn btn-outline-secondary flex-fill" onclick="abrirAlterarSenha()"><i class="bi bi-key"></i> Alterar Senha</button>
+      <div class="d-flex gap-2 mb-2" id="loginExtras">
+        <button type="button" class="btn btn-outline-primary flex-fill" id="btnCadastrar" onclick="abrirRegistro()"><i class="bi bi-person-plus"></i> Cadastrar</button>
+        <button type="button" class="btn btn-outline-secondary flex-fill" id="btnAlterarSenhaLogin" onclick="abrirAlterarSenha()"><i class="bi bi-key"></i> Alterar Senha</button>
       </div>
       <button type="button" class="btn btn-outline-secondary w-100" onclick="voltarHome()"><i class="bi bi-arrow-left"></i> Voltar</button>
     </form>
@@ -374,11 +444,23 @@
             </div>
 
             <div class="tab-pane fade" id="subtab-atribuicoes">
+              <div class="card-modern p-3 mb-3">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <h6 class="m-0 fw-bold"><i class="bi bi-gear-fill text-primary"></i> Configurações do Sistema</h6>
+                    <small class="text-muted">Total de estudantes esperados por combinação (padrão: 35)</small>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <input type="number" class="form-control form-control-sm" id="cfgTotalEstudantes" min="1" max="200" value="35" style="width:110px;">
+                    <button class="btn btn-primary btn-sm fw-bold" onclick="salvarConfigTotal()"><i class="bi bi-check-lg"></i> Salvar</button>
+                  </div>
+                </div>
+              </div>
               <div class="card-modern p-3">
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                   <div>
                     <h5 class="fw-bold m-0"><i class="bi bi-bookmark-check-fill"></i> Atribuições e Progresso por Usuário</h5>
-                    <small class="text-muted">Escola, turma, etapa, componente e responsável. Progresso dos 35 alunos (verde = completo, vermelho = incompleto).</small>
+                    <small class="text-muted">Escola, turma, etapa, componente e responsável. Progresso dos estudantes (verde = completo, vermelho = incompleto).</small>
                   </div>
                   <button class="btn btn-primary btn-sm fw-bold" onclick="atualizarTabAtribuicoes()"><i class="bi bi-arrow-repeat"></i> Atualizar</button>
                 </div>
@@ -391,7 +473,7 @@
                         <th class="text-center">Etapa</th>
                         <th class="text-center">Componente</th>
                         <th class="text-center">Responsável</th>
-                        <th class="text-center">Progresso (35 alunos)</th>
+                        <th class="text-center">Progresso</th>
                         <th class="text-center">Ações</th>
                       </tr>
                     </thead>
@@ -431,11 +513,11 @@ const CONFIG = {
 };
 
 const STORAGE = {
-  FILTROS: 'aval_v7_filtros',
-  HISTORICO: 'aval_v7_hist',
-  LINHAS: 'aval_v7_linhas',
-  AUTOSAVE: 'aval_v7_autosave',
-  USUARIO: 'aval_v7_usuario'
+  FILTROS: 'aval_v8_filtros',
+  HISTORICO: 'aval_v8_hist',
+  LINHAS: 'aval_v8_linhas',
+  AUTOSAVE: 'aval_v8_autosave',
+  USUARIO: 'aval_v8_usuario'
 };
 
 const NUM_PARA_LETRA = { '1':'A','2':'B','3':'C','4':'D' };
@@ -455,9 +537,12 @@ let salvandoEmAndamento = {};
 let filtrosAdmin = { escola:'', turma:'', serie:'', disciplina:'' };
 let usuarioLogado = null;
 let targetAfterLogin = null;
+let loginMode = 'user';
 let atribuicoes = [];
+let totalEstudantesAtual = 35;
 
-/* ==================== UTIL ==================== */
+function getLinhasMax() { return Math.max(35, totalEstudantesAtual); }
+
 function normalizarChave(txt) { return String(txt === undefined || txt === null ? '' : txt).trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function normalizarEtapaCanon(txt) { const s = normalizarChave(txt).replace(/[º°ª]/g, '').replace(/\s+/g, ' ').trim(); if (s.includes('1') && !s.includes('10') && !s.includes('11') && !s.includes('12')) return '1 ANO'; if (s.includes('4')) return '4 ANO'; if (s.includes('8')) return '8 ANO'; return s; }
 function normalizarDisciplinaCanon(txt) { const s = normalizarChave(txt).replace(/\s+/g, ' ').trim(); if (s.includes('PORT') || s === 'LP' || s.includes('LINGUA')) return 'PORTUGUES'; if (s.includes('MAT')) return 'MATEMATICA'; return s; }
@@ -506,18 +591,40 @@ function getTotalQuestoes(serieParam) {
 /* ==================== LOGIN / USUÁRIOS ==================== */
 function solicitarLogin(target) {
   targetAfterLogin = target || 'insercao';
+  loginMode = (target === 'admin') ? 'admin' : 'user';
+
   if (usuarioLogado) {
-    if (targetAfterLogin === 'admin' && usuarioLogado.role !== 'admin') {
-      Swal.fire({ icon:'warning', title:'Acesso restrito', text:'Somente administradores podem acessar essa área.' });
+    if (loginMode === 'admin' && usuarioLogado.role !== 'admin') {
+      Swal.fire({ icon:'warning', title:'Acesso restrito', text:'Somente administradores.' });
       return;
     }
-    showView('app');
-    if (targetAfterLogin === 'admin') {
-      document.getElementById('tabAdmItem').classList.remove('d-none');
-      abrirSecao('acompanhar');
-    } else abrirSecao('insercao');
+    abrirSecao(loginMode === 'admin' ? 'acompanhar' : 'insercao');
     return;
   }
+
+  const btnCad = document.getElementById('btnCadastrar');
+  const btnAlt = document.getElementById('btnAlterarSenhaLogin');
+  const wrapIcon = document.getElementById('loginIconWrap');
+  const titulo = document.getElementById('loginTitle');
+  const sub = document.getElementById('loginSubtitle');
+  const icon = document.getElementById('loginIcon');
+
+  if (loginMode === 'admin') {
+    if (btnCad) btnCad.style.display = 'none';
+    if (btnAlt) btnAlt.style.display = 'none';
+    if (wrapIcon) wrapIcon.classList.add('admin-mode');
+    if (icon) icon.className = 'bi bi-shield-fill-check';
+    if (titulo) titulo.textContent = 'Acesso Administrativo';
+    if (sub) sub.textContent = 'Área restrita · use as credenciais de administrador';
+  } else {
+    if (btnCad) btnCad.style.display = 'inline-block';
+    if (btnAlt) btnAlt.style.display = 'inline-block';
+    if (wrapIcon) wrapIcon.classList.remove('admin-mode');
+    if (icon) icon.className = 'bi bi-shield-lock';
+    if (titulo) titulo.textContent = 'Acesso ao Sistema';
+    if (sub) sub.textContent = 'Digite suas credenciais para continuar';
+  }
+
   showView('login');
   setTimeout(function() { document.getElementById('loginUser').focus(); }, 100);
 }
@@ -527,6 +634,28 @@ async function fazerLogin(e) {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
   if (!u || !p) { toastWarn('Preencha usuário e senha.'); return; }
+
+  if (loginMode === 'admin') {
+    if (u === CONFIG.ADMIN_USER && p === CONFIG.ADMIN_PASS) {
+      usuarioLogado = { usuario: 'admin', role: 'admin' };
+      try { localStorage.setItem(STORAGE.USUARIO, JSON.stringify(usuarioLogado)); } catch (err) {}
+      document.getElementById('loginForm').reset();
+      atualizarChipUsuario();
+      document.getElementById('tabAdmItem').classList.remove('d-none');
+      document.getElementById('btnSair').classList.remove('d-none');
+      document.getElementById('btnExportar').classList.remove('d-none');
+      document.getElementById('btnAlterarSenha').classList.add('d-none');
+      showView('app');
+      await carregarConfig();
+      await carregarAtribuicoes();
+      abrirSecao('acompanhar');
+      toastOk('Bem-vindo, administrador!');
+    } else {
+      Swal.fire({ icon:'error', title:'Acesso negado', text:'Credenciais administrativas inválidas.' });
+    }
+    return;
+  }
+
   setLoading(true, 'Verificando credenciais...');
   try {
     const resp = await api('login', { usuario: u, senha: p });
@@ -535,27 +664,19 @@ async function fazerLogin(e) {
     try { localStorage.setItem(STORAGE.USUARIO, JSON.stringify(usuarioLogado)); } catch (err) {}
     document.getElementById('loginForm').reset();
     atualizarChipUsuario();
-    if (targetAfterLogin === 'admin') {
-      if (usuarioLogado.role !== 'admin') {
-        toastErr('Somente administradores podem acessar essa área.');
-        showView('home');
-        return;
-      }
+    if (usuarioLogado.role === 'admin') {
       document.getElementById('tabAdmItem').classList.remove('d-none');
-      document.getElementById('btnSair').classList.remove('d-none');
       document.getElementById('btnExportar').classList.remove('d-none');
-      document.getElementById('btnAlterarSenha').classList.remove('d-none');
-      showView('app');
-      abrirSecao('acompanhar');
     } else {
-      document.getElementById('tabAdmItem').classList.toggle('d-none', usuarioLogado.role !== 'admin');
-      document.getElementById('btnSair').classList.remove('d-none');
-      document.getElementById('btnExportar').classList.toggle('d-none', usuarioLogado.role !== 'admin');
-      document.getElementById('btnAlterarSenha').classList.toggle('d-none', usuarioLogado.role === 'admin');
-      showView('app');
-      abrirSecao('insercao');
+      document.getElementById('tabAdmItem').classList.add('d-none');
+      document.getElementById('btnExportar').classList.add('d-none');
     }
+    document.getElementById('btnSair').classList.remove('d-none');
+    document.getElementById('btnAlterarSenha').classList.toggle('d-none', usuarioLogado.role === 'admin');
+    showView('app');
+    await carregarConfig();
     await carregarAtribuicoes();
+    abrirSecao('insercao');
     toastOk('Bem-vindo(a), ' + usuarioLogado.usuario + '!');
   } catch (err) {
     Swal.fire({ icon:'error', title:'Falha no login', text: err.message });
@@ -661,6 +782,41 @@ async function abrirAlterarSenha() {
   }
 }
 
+/* ==================== CONFIGURAÇÕES ==================== */
+async function carregarConfig() {
+  try {
+    const resp = await api('getConfig', {});
+    if (resp.success && resp.config && resp.config.totalEstudantes) {
+      totalEstudantesAtual = Number(resp.config.totalEstudantes) || 35;
+      const input = document.getElementById('cfgTotalEstudantes');
+      if (input) input.value = totalEstudantesAtual;
+      atualizarLabelLinhas();
+      atualizarProgresso(registrosAtuais.length);
+    }
+  } catch (err) { console.warn('Config não carregada:', err.message); }
+}
+
+async function salvarConfigTotal() {
+  const input = document.getElementById('cfgTotalEstudantes');
+  if (!input) return;
+  const v = Number(input.value);
+  if (!(v >= 1 && v <= 200)) { toastWarn('Valor deve estar entre 1 e 200.'); return; }
+  setLoading(true, 'Salvando configuração...');
+  try {
+    const resp = await api('setConfig', { totalEstudantes: v });
+    if (!resp.success) throw new Error(resp.message);
+    totalEstudantesAtual = v;
+    atualizarLabelLinhas();
+    atualizarProgresso(registrosAtuais.length);
+    if (document.getElementById('tabelaAtribuicoes')) atualizarTabAtribuicoes();
+    toastOk('Configuração salva: ' + v + ' estudantes.');
+  } catch (err) {
+    Swal.fire({ icon:'error', title:'Falha', text: err.message });
+  } finally {
+    setLoading(false);
+  }
+}
+
 /* ==================== ATRIBUIÇÕES ==================== */
 async function carregarAtribuicoes() {
   try {
@@ -673,14 +829,12 @@ async function verificarEAtribuirSeLivre() {
   if (!usuarioLogado) return;
   const f = getFiltros();
   if (!filtrosCompletos()) { atualizarIndicadorAtribuicao(); return; }
-  const atual = atribuicoes.find(function(a) {
-    return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie;
-  });
+  const atual = atribuicoes.find(function(a) { return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie; });
   if (atual) { atualizarIndicadorAtribuicao(); return; }
   try {
     const r = await api('saveAssignment', { usuario: usuarioLogado.usuario, escola: f.escola, turma: f.turma, disciplina: f.disciplina, serie: f.serie });
-    if (r.success) { await carregarAtribuicoes(); }
-    else { atualizarIndicadorAtribuicao(); }
+    if (r.success) await carregarAtribuicoes();
+    else atualizarIndicadorAtribuicao();
   } catch (err) { console.warn('Erro ao atribuir', err); }
 }
 
@@ -690,9 +844,7 @@ function atualizarIndicadorAtribuicao() {
   if (!usuarioLogado) { el.style.display = 'none'; return; }
   const f = getFiltros();
   if (!filtrosCompletos()) { el.style.display = 'none'; return; }
-  const atual = atribuicoes.find(function(a) {
-    return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie;
-  });
+  const atual = atribuicoes.find(function(a) { return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie; });
   el.style.display = 'block';
   if (atual) {
     if (atual.usuario.toLowerCase() === usuarioLogado.usuario.toLowerCase()) {
@@ -714,9 +866,7 @@ async function tentarAtribuirCombo() {
   if (!usuarioLogado) return;
   const f = getFiltros();
   if (!filtrosCompletos()) return;
-  const atual = atribuicoes.find(function(a) {
-    return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie;
-  });
+  const atual = atribuicoes.find(function(a) { return a.escola === f.escola && a.turma === f.turma && a.disciplina === f.disciplina && a.serie === f.serie; });
   if (atual) {
     if (atual.usuario.toLowerCase() === usuarioLogado.usuario.toLowerCase()) return;
     if (usuarioLogado.role === 'admin') {
@@ -804,7 +954,7 @@ async function apiOnce(action, payload) {
     clearTimeout(to);
     if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (res.statusText || ''));
     const text = await res.text();
-    if (/^\s*<(!doctype|html)/i.test(text)) throw new Error('Apps Script retornou HTML. Reimplante com "Executar como: Eu" e "Acesso: Qualquer pessoa".');
+    if (/^\s*<(!doctype|html)/i.test(text)) throw new Error('Apps Script retornou HTML. Reimplante.');
     try { return JSON.parse(text); } catch (e) { throw new Error('Resposta do servidor não é JSON válido.'); }
   } catch (err) { clearTimeout(to); if (err.name === 'AbortError') throw new Error('Timeout: servidor não respondeu em 45s.'); throw err; }
 }
@@ -826,13 +976,11 @@ async function api(action, payload) {
   throw ultimoErro;
 }
 
-/* ==================== PERSISTÊNCIA ==================== */
 function salvarFiltros() { try { localStorage.setItem(STORAGE.FILTROS, JSON.stringify(getFiltros())); } catch (e) {} }
 function restaurarFiltros() { try { const raw = localStorage.getItem(STORAGE.FILTROS); if (!raw) return false; const f = JSON.parse(raw); if (f.escola) document.getElementById('selEscola').value = f.escola; if (f.turma) document.getElementById('selTurma').value = f.turma; if (f.disciplina) document.getElementById('selDisciplina').value = f.disciplina; if (f.serie) document.getElementById('selSerie').value = f.serie; return filtrosCompletos(); } catch (e) { return false; } }
 function salvarLinhas(n) { try { localStorage.setItem(STORAGE.LINHAS, String(n)); } catch (e) {} }
-function restaurarLinhas() { try { const n = parseInt(localStorage.getItem(STORAGE.LINHAS), 10); if (n >= CONFIG.LINHAS_MIN && n <= CONFIG.LINHAS_MAX) return n; } catch (e) {} return CONFIG.LINHAS_PADRAO; }
+function restaurarLinhas() { try { const n = parseInt(localStorage.getItem(STORAGE.LINHAS), 10); if (n >= CONFIG.LINHAS_MIN && n <= 200) return n; } catch (e) {} return CONFIG.LINHAS_PADRAO; }
 
-/* ==================== TOASTS / LOADING ==================== */
 const Toast = Swal.mixin({ toast: true, position:'top-end', showConfirmButton: false, timer: 2200, timerProgressBar: true });
 const toastOk = function(m){ Toast.fire({ icon:'success', title: m }); };
 const toastErr = function(m){ Toast.fire({ icon:'error', title: m }); };
@@ -840,7 +988,6 @@ const toastWarn = function(m){ Toast.fire({ icon:'warning', title: m }); };
 const toastInfo = function(m){ Toast.fire({ icon:'info', title: m }); };
 function setLoading(on, texto) { if (texto) document.getElementById('loadingText').textContent = texto; document.getElementById('loadingOverlay').classList.toggle('active', on); }
 
-/* ==================== GABARITO ==================== */
 function processarWorkbookGabarito(workbook) {
   const novoGabarito = {}; let totalItens = 0;
   workbook.SheetNames.forEach(function(sheetName) {
@@ -893,14 +1040,14 @@ async function tentarSeedUsuarios() {
       const obj = {};
       Object.keys(r).forEach(function(k) {
         const key = normalizarChave(k);
-        if (key === 'USUARIO' || key === 'USUARIO ') obj.usuario = r[k];
+        if (key === 'USUARIO') obj.usuario = r[k];
         else if (key === 'SENHA') obj.senha = r[k];
       });
       return obj;
     }).filter(function(u) { return u.usuario && u.senha; });
     if (usuarios.length) {
       const r = await api('seedUsers', { usuarios: usuarios });
-      if (r.success && r.count > 0) { toastInfo(r.count + ' usuário(s) importado(s) de login.xlsx'); }
+      if (r.success && r.count > 0) toastInfo(r.count + ' usuário(s) importado(s) de login.xlsx');
     }
     sessionStorage.setItem('aval_seed_done', '1');
   } catch (err) { console.warn('Seed login.xlsx:', err.message); }
@@ -915,7 +1062,6 @@ function atualizarBadgeGabaritoFiltro() {
   else badge.innerHTML = '<span class="badge bg-danger"><i class="bi bi-exclamation-octagon-fill"></i> Sem gabarito</span>';
 }
 
-/* ==================== FILTROS ADMIN ==================== */
 function getDadosFiltradosAdmin() {
   return dadosGlobais.filter(function(r) {
     if (!r) return false;
@@ -953,19 +1099,32 @@ function limparFiltrosAdmin() {
 /* ==================== INIT ==================== */
 document.addEventListener('DOMContentLoaded', async function() {
   document.getElementById('anoAtual').textContent = new Date().getFullYear();
-  ['selEscola','admEscola','filtroTurmaEscola','relQEscola'].forEach(function(id){ popularSelect(id, CONFIG.ESCOLINAS); });
-  popularSelect('selTurma', CONFIG.TURMAS); popularSelect('selDisciplina', CONFIG.DISCIPLINAS); popularSelect('selSerie', CONFIG.SERIES);
-  popularSelect('filtroTurmaEscola', CONFIG.ESCOLAS); popularSelect('admEscola', CONFIG.ESCOLAS); popularSelect('admTurma', CONFIG.TURMAS); popularSelect('admSerie', CONFIG.SERIES); popularSelect('admDisciplina', CONFIG.DISCIPLINAS);
-  popularSelect('relQEscola', CONFIG.ESCOLAS); popularSelect('relQTurma', CONFIG.TURMAS); popularSelect('relQSerie', CONFIG.SERIES); popularSelect('relQDisciplina', CONFIG.DISCIPLINAS);
+  const homeAno = document.getElementById('homeAno');
+  if (homeAno) homeAno.textContent = new Date().getFullYear();
+
+  popularSelect('selEscola', CONFIG.ESCOLAS);
+  popularSelect('selTurma', CONFIG.TURMAS);
+  popularSelect('selDisciplina', CONFIG.DISCIPLINAS);
+  popularSelect('selSerie', CONFIG.SERIES);
+  popularSelect('filtroTurmaEscola', CONFIG.ESCOLAS);
+  popularSelect('admEscola', CONFIG.ESCOLAS);
+  popularSelect('admTurma', CONFIG.TURMAS);
+  popularSelect('admSerie', CONFIG.SERIES);
+  popularSelect('admDisciplina', CONFIG.DISCIPLINAS);
+  popularSelect('relQEscola', CONFIG.ESCOLAS);
+  popularSelect('relQTurma', CONFIG.TURMAS);
+  popularSelect('relQSerie', CONFIG.SERIES);
+  popularSelect('relQDisciplina', CONFIG.DISCIPLINAS);
 
   totalLinhasAtual = restaurarLinhas();
   const savedAutoSave = localStorage.getItem(STORAGE.AUTOSAVE);
   autoSaveAtivo = savedAutoSave === null ? true : savedAutoSave === '1';
   atualizarBotaoAutoSave();
-  atualizarLabelLinhas();
 
-  // Restaura usuário
-  try { const saved = JSON.parse(localStorage.getItem(STORAGE.USUARIO) || 'null'); if (saved && saved.usuario) usuarioLogado = saved; } catch (err) {}
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE.USUARIO) || 'null');
+    if (saved && saved.usuario) usuarioLogado = saved;
+  } catch (err) {}
   atualizarChipUsuario();
 
   ['selEscola','selTurma','selDisciplina','selSerie'].forEach(function(id) {
@@ -985,9 +1144,11 @@ document.addEventListener('DOMContentLoaded', async function() {
   await carregarGabaritoAutomatico();
   await tentarSeedUsuarios();
   await pingServidor();
-  await carregarAtribuicoes();
+  await carregarConfig();
+  atualizarLabelLinhas();
 
   if (usuarioLogado) {
+    await carregarAtribuicoes();
     document.getElementById('btnSair').classList.remove('d-none');
     document.getElementById('btnAlterarSenha').classList.toggle('d-none', usuarioLogado.role === 'admin');
     document.getElementById('tabAdmItem').classList.toggle('d-none', usuarioLogado.role !== 'admin');
@@ -1001,7 +1162,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 function popularSelect(id, lista) {
   const el = document.getElementById(id); if (!el) return;
-  // Limpa opções (exceto a primeira) para evitar duplicação em re-init
   while (el.options.length > 1) el.remove(1);
   lista.forEach(function(item) { const opt = document.createElement('option'); opt.value = item; opt.textContent = item; el.appendChild(opt); });
 }
@@ -1040,12 +1200,16 @@ function alternarFonte() { document.body.classList.toggle('font-dyslexia'); }
 function atualizarLabelLinhas() {
   const lbl = document.getElementById('totalLinhasLabel');
   if (lbl) lbl.textContent = totalLinhasAtual + ' linha' + (totalLinhasAtual !== 1 ? 's' : '');
-  document.querySelectorAll('.row-controls button').forEach(function(btn, i) { btn.disabled = (i === 0) ? totalLinhasAtual <= CONFIG.LINHAS_MIN : totalLinhasAtual >= CONFIG.LINHAS_MAX; });
+  const max = getLinhasMax();
+  document.querySelectorAll('.row-controls button').forEach(function(btn, i) {
+    btn.disabled = (i === 0) ? totalLinhasAtual <= CONFIG.LINHAS_MIN : totalLinhasAtual >= max;
+  });
 }
 
 function alterarLinhas(delta) {
   const novo = totalLinhasAtual + delta;
-  if (novo < CONFIG.LINHAS_MIN || novo > CONFIG.LINHAS_MAX) return;
+  const max = getLinhasMax();
+  if (novo < CONFIG.LINHAS_MIN || novo > max) return;
   const tbody = document.getElementById('tbodyRespostas');
   if (delta > 0) { for (let k = 0; k < delta; k++) tbody.appendChild(criarLinha(totalLinhasAtual + k, null)); }
   else {
@@ -1079,7 +1243,7 @@ async function carregarDadosFiltro(forcarServidor) {
     if (resp.warning) toastWarn(resp.warning);
     registrosAtuais = Array.isArray(resp.data) ? resp.data : [];
     cacheFiltros[chave] = registrosAtuais;
-    const necessarias = Math.min(CONFIG.LINHAS_MAX, Math.max(totalLinhasAtual, registrosAtuais.length + 2, registrosAtuais.reduce(function(mx, r){ return Math.max(mx, parseInt(r.Estudante, 10) || 0); }, 0) + 2));
+    const necessarias = Math.min(getLinhasMax(), Math.max(totalLinhasAtual, registrosAtuais.length + 2, registrosAtuais.reduce(function(mx, r){ return Math.max(mx, parseInt(r.Estudante, 10) || 0); }, 0) + 2));
     if (necessarias > totalLinhasAtual) { totalLinhasAtual = necessarias; salvarLinhas(totalLinhasAtual); atualizarLabelLinhas(); }
     renderizarTabela(registrosAtuais);
     atualizarProgresso(registrosAtuais.length);
@@ -1105,7 +1269,7 @@ async function carregarDadosGlobaisAdmin(forcarServidor) {
 }
 
 function atualizarProgresso(enviados) {
-  const meta = Math.max(1, totalLinhasAtual);
+  const meta = Math.max(1, totalEstudantesAtual);
   const pct = Math.min(100, Math.round((enviados / meta) * 100));
   document.getElementById('progressLabel').textContent = enviados + ' / ' + meta + ' (' + pct + '%)';
   document.getElementById('progressBar').style.width = pct + '%';
@@ -1530,34 +1694,38 @@ function filtrarTabelaTurma() {
   if (lista.length === 0) tbodyTurma.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-3">Nenhum registro com os filtros aplicados.</td></tr>';
 }
 
-/* ==================== ABA ATRIBUIÇÕES ==================== */
 async function atualizarTabAtribuicoes() {
   await carregarAtribuicoes();
   if (!adminCarregado) await carregarDadosGlobaisAdmin(false);
-  const tbody = document.querySelector('#tabelaAtribuicoes tbody'); if (!tbody) return;
+  const tbody = document.querySelector('#tabelaAtribuicoes tbody');
+  if (!tbody) return;
   tbody.innerHTML = '';
+  const total = totalEstudantesAtual;
   if (!atribuicoes.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">Nenhuma atribuição registrada ainda.</td></tr>'; return; }
   const lista = atribuicoes.slice().sort(function(a, b) { return (a.escola + a.turma + a.serie + a.disciplina).localeCompare(b.escola + b.turma + b.serie + b.disciplina); });
   lista.forEach(function(a) {
     const dadosCombo = dadosGlobais.filter(function(r) { return r.Escola === a.escola && r.Turma === a.turma && r.Disciplina === a.disciplina && r.Serie === a.serie; });
     const totalQ = getTotalQuestoes(a.serie);
     const status = {};
-    for (let i = 1; i <= 35; i++) status[i] = false;
+    for (let i = 1; i <= total; i++) status[i] = false;
     dadosCombo.forEach(function(r) {
-      const est = parseInt(r.Estudante, 10); if (est < 1 || est > 35) return;
+      const est = parseInt(r.Estudante, 10); if (est < 1 || est > total) return;
       let preenchidas = 0;
-      for (let q = 1; q <= totalQ; q++) { const orig = parseInt(r['OriginalQ' + q], 10); const bin = r['Q' + q]; if ((orig >= 1 && orig <= 4) || (bin !== undefined && bin !== '' && bin !== null)) preenchidas++; }
+      for (let q = 1; q <= totalQ; q++) {
+        const orig = parseInt(r['OriginalQ' + q], 10); const bin = r['Q' + q];
+        if ((orig >= 1 && orig <= 4) || (bin !== undefined && bin !== '' && bin !== null)) preenchidas++;
+      }
       if (preenchidas >= totalQ) status[est] = true;
     });
     let completos = 0; Object.keys(status).forEach(function(k) { if (status[k]) completos++; });
     let dots = '';
-    for (let i = 1; i <= 35; i++) { dots += '<span class="' + (status[i] ? 'ok' : 'ko') + '" title="Estudante ' + i + (status[i] ? ' (completo)' : ' (incompleto)') + '"></span>'; }
-    const pct = Math.round((completos / 35) * 100);
-    const badgeClass = completos >= 35 ? 'bg-success' : (completos >= 18 ? 'bg-warning text-dark' : 'bg-danger');
-    const statusText = completos >= 35 ? 'COMPLETO' : 'EM ANDAMENTO';
+    for (let i = 1; i <= total; i++) dots += '<span class="' + (status[i] ? 'ok' : 'ko') + '" title="Estudante ' + i + (status[i] ? ' (completo)' : ' (incompleto)') + '"></span>';
+    const pct = Math.round((completos / total) * 100);
+    const badgeClass = completos >= total ? 'bg-success' : (completos >= Math.ceil(total / 2) ? 'bg-warning text-dark' : 'bg-danger');
+    const statusText = completos >= total ? 'COMPLETO' : 'EM ANDAMENTO';
     const uEnc = encodeURIComponent(a.usuario); const eEnc = encodeURIComponent(a.escola); const tEnc = encodeURIComponent(a.turma); const dEnc = encodeURIComponent(a.disciplina); const sEnc = encodeURIComponent(a.serie);
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td class="fw-semibold">' + escapeHtml(a.escola) + '</td><td class="text-center"><strong>' + escapeHtml(a.turma) + '</strong></td><td class="text-center">' + escapeHtml(a.serie) + '</td><td class="text-center">' + escapeHtml(a.disciplina) + '</td><td class="text-center"><span class="badge bg-primary"><i class="bi bi-person-fill"></i> ' + escapeHtml(a.usuario) + '</span></td><td class="text-center"><div class="progresso-dots">' + dots + '</div><small class="fw-bold">' + completos + '/35 (' + pct + '%) <span class="badge ' + badgeClass + '">' + statusText + '</span></small></td><td class="text-center"><button class="btn btn-sm btn-outline-danger" onclick="adminRemoverAtribuicao(\'' + uEnc + '\',\'' + eEnc + '\',\'' + tEnc + '\',\'' + dEnc + '\',\'' + sEnc + '\')" title="Liberar atribuição"><i class="bi bi-x-circle"></i> Liberar</button></td>';
+    tr.innerHTML = '<td class="fw-semibold">' + escapeHtml(a.escola) + '</td><td class="text-center"><strong>' + escapeHtml(a.turma) + '</strong></td><td class="text-center">' + escapeHtml(a.serie) + '</td><td class="text-center">' + escapeHtml(a.disciplina) + '</td><td class="text-center"><span class="badge bg-primary"><i class="bi bi-person-fill"></i> ' + escapeHtml(a.usuario) + '</span></td><td class="text-center"><div class="progresso-dots">' + dots + '</div><small class="fw-bold">' + completos + '/' + total + ' (' + pct + '%) <span class="badge ' + badgeClass + '">' + statusText + '</span></small></td><td class="text-center"><button class="btn btn-sm btn-outline-danger" onclick="adminRemoverAtribuicao(\'' + uEnc + '\',\'' + eEnc + '\',\'' + tEnc + '\',\'' + dEnc + '\',\'' + sEnc + '\')" title="Liberar atribuição"><i class="bi bi-x-circle"></i> Liberar</button></td>';
     tbody.appendChild(tr);
   });
 }
@@ -1575,7 +1743,6 @@ async function adminRemoverAtribuicao(uEnc, eEnc, tEnc, dEnc, sEnc) {
   finally { setLoading(false); }
 }
 
-/* ==================== RELATÓRIO QUESTÕES ==================== */
 function getDadosFiltradosQuestoes() {
   const esc = document.getElementById('relQEscola').value; const tur = document.getElementById('relQTurma').value; const ser = document.getElementById('relQSerie').value; const dis = document.getElementById('relQDisciplina').value;
   return dadosGlobais.filter(function(r) { return (!esc || r.Escola === esc) && (!tur || r.Turma === tur) && (!ser || r.Serie === ser) && (!dis || r.Disciplina === dis); });
